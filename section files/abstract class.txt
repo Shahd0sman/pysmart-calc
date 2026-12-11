@@ -1,0 +1,41 @@
+from abc import ABC, abstractmethod
+
+class DataBase(ABC):
+    @abstractmethod
+    def connect(self):
+        pass
+
+    @abstractmethod
+    def disconnect(self):
+        pass
+
+    @abstractmethod
+    def execute_query(self, query):
+        pass
+    
+
+class MySQLDatabase(DataBase):
+    def connect(self):
+        print("Connecting to MySQL database...")
+
+    def disconnect(self):
+        print("Disconnecting from MySQL database...")
+
+    def execute_query(self, query):
+        print(f"Executing query on MySQL database: {query}")
+
+class FirebaseDatabase(DataBase):
+    def connect(self):
+        print("Connecting to Firebase database...")
+
+    def disconnect(self):
+        print("Disconnecting from Firebase database...")
+
+    def execute_query(self, query):
+        print(f"Executing query on Firebase database: {query}")
+
+firebase_db = FirebaseDatabase()
+firebase_db.connect()
+firebase_db.disconnect()
+
+db = DataBase()

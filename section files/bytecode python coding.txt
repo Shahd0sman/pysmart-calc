@@ -1,0 +1,43 @@
+import dis
+# Example function to analyze
+def sample_function(x, y):
+    total = x + y
+    if total > 10:
+        return total * 2
+    else:
+        return total - 2
+
+
+def fact(n):
+    res = 1
+    for i in range(1,n+1):
+        res *=i
+
+    return res
+
+
+    
+# --- Method 1: Simple disassembly ---
+print("=== Disassembly using dis.dis() ===")
+dis.dis(sample_function)
+
+
+# --- Method 2: Detailed analysis using dis.Bytecode ---
+print("\n=== Detailed Bytecode Analysis ===")
+bytecode = dis.Bytecode(sample_function)
+for instr in bytecode:
+ # Each instruction object has attributes like opname, argval, offset, etc.
+ print(f"Offset: {instr.offset:>3} | "
+ f"OpCode: {instr.opname:<20} | "
+ f"Arg: {str(instr.argval):<10} | "
+ f"Starts Line: {instr.starts_line}")
+
+
+# --- Optional: Inspect constants, variables, and names ---
+print("\n=== Code Object Details ===")
+code_obj = sample_function.__code__
+print(f"Constants: {code_obj.co_consts}")
+print(f"Variable names: {code_obj.co_varnames}")# Local variable names used in the function
+print(f"Names used: {code_obj.co_names}") # Global variable names used in the function
+print(f"Number of locals: {code_obj.co_nlocals}")
+print(f"Stack size: {code_obj.co_stacksize}")#store maximum stack depth needed for the function

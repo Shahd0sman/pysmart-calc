@@ -1,0 +1,28 @@
+from typing import Protocol
+
+class Printable(Protocol):
+    def print(self):
+        pass
+
+
+class Book:
+    def __init__(self, title: str):
+        self.title = title
+
+    def print(self):
+        print("Printing a book: " + self.title)
+
+class Magazine:
+    def __init__(self, title: str):
+        self.title = title
+    def print(self):
+        print("Printing a magazine: " + self.title)
+
+def print_printable(item: Printable):
+    item.print()
+
+book = Book("The Great Gatsby")
+magazine = Magazine("National Geographic")
+
+print_printable(book)
+print_printable(magazine)
